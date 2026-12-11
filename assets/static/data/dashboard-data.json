@@ -1,0 +1,603 @@
+{
+  "meta": {
+    "workspace": "PulseOps Production • US-East",
+    "lastUpdated": "Dec 11, 2026 · 01:30 IST",
+    "currency": "USD"
+  },
+  "teamLead": {
+    "name": "Elena Rostova",
+    "role": "VP of Revenue Operations",
+    "handle": "@erostova · SLA 99.98%",
+    "avatar": "assets/static/images/faces/5.jpg",
+    "online": true
+  },
+  "periods": {
+    "7d": {
+      "label": "7-Day View",
+      "subtitle": "Daily recurring revenue vs. cloud infrastructure spend",
+      "kpis": [
+        {
+          "id": "mrr",
+          "label": "Weekly Revenue",
+          "value": "$48,920",
+          "delta": "+6.4%",
+          "trend": "up",
+          "icon": "bi-currency-dollar",
+          "accent": "accent-indigo"
+        },
+        {
+          "id": "workspaces",
+          "label": "Active Workspaces",
+          "value": "3,418",
+          "delta": "+4.1%",
+          "trend": "up",
+          "icon": "bi-building-check",
+          "accent": "accent-sky"
+        },
+        {
+          "id": "retention",
+          "label": "Net Retention",
+          "value": "116.8%",
+          "delta": "+1.2%",
+          "trend": "up",
+          "icon": "bi-graph-up-arrow",
+          "accent": "accent-emerald"
+        },
+        {
+          "id": "tickets",
+          "label": "Open Escalations",
+          "value": "19",
+          "delta": "-13.6%",
+          "trend": "up",
+          "icon": "bi-life-preserver",
+          "accent": "accent-amber"
+        }
+      ],
+      "revenueSeries": {
+        "categories": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        "revenue": [6.4, 7.1, 7.8, 6.9, 8.2, 6.1, 6.4],
+        "cost": [2.2, 2.3, 2.5, 2.4, 2.6, 2.0, 2.1]
+      },
+      "channelSplit": {
+        "labels": ["Direct Sales", "Organic Search", "Partner Cloud", "Referrals"],
+        "series": [42, 28, 19, 11]
+      },
+      "regions": [
+        {
+          "id": "na",
+          "name": "North America",
+          "users": "1,420",
+          "delta": "+5.2%",
+          "color": "#4f46e5",
+          "sparkline": [180, 195, 210, 205, 224, 198, 208]
+        },
+        {
+          "id": "eu",
+          "name": "Europe",
+          "users": "1,085",
+          "delta": "+3.8%",
+          "color": "#0ea5e9",
+          "sparkline": [140, 152, 160, 158, 166, 150, 159]
+        },
+        {
+          "id": "apac",
+          "name": "Asia-Pacific",
+          "users": "692",
+          "delta": "+8.9%",
+          "color": "#10b981",
+          "sparkline": [82, 91, 96, 102, 110, 104, 107]
+        },
+        {
+          "id": "latam",
+          "name": "Latin America",
+          "users": "221",
+          "delta": "+2.1%",
+          "color": "#f59e0b",
+          "sparkline": [28, 30, 32, 31, 35, 32, 33]
+        }
+      ],
+      "transactions": [
+        {
+          "id": "INV-9041",
+          "customer": "Maya Lin",
+          "company": "Northstar Cloud",
+          "plan": "Enterprise",
+          "amount": "$4,200",
+          "status": "Paid",
+          "date": "Dec 10, 2026",
+          "avatar": "assets/static/images/faces/3.jpg"
+        },
+        {
+          "id": "INV-9040",
+          "customer": "Lucas Meyer",
+          "company": "Kestrel Data",
+          "plan": "Growth",
+          "amount": "$1,450",
+          "status": "Paid",
+          "date": "Dec 09, 2026",
+          "avatar": "assets/static/images/faces/2.jpg"
+        },
+        {
+          "id": "INV-9039",
+          "customer": "Priya Nair",
+          "company": "FinPulse Labs",
+          "plan": "Enterprise",
+          "amount": "$5,800",
+          "status": "Pending",
+          "date": "Dec 09, 2026",
+          "avatar": "assets/static/images/faces/5.jpg"
+        },
+        {
+          "id": "INV-9038",
+          "customer": "Daniel Brooks",
+          "company": "Veridian AI",
+          "plan": "Scale",
+          "amount": "$2,600",
+          "status": "Paid",
+          "date": "Dec 08, 2026",
+          "avatar": "assets/static/images/faces/1.jpg"
+        },
+        {
+          "id": "INV-9037",
+          "customer": "Sofia Alvarez",
+          "company": "Solstice Pay",
+          "plan": "Growth",
+          "amount": "$1,200",
+          "status": "Past Due",
+          "date": "Dec 07, 2026",
+          "avatar": "assets/static/images/faces/8.jpg"
+        },
+        {
+          "id": "INV-9036",
+          "customer": "Kenji Sato",
+          "company": "Aether Robotics",
+          "plan": "Scale",
+          "amount": "$2,950",
+          "status": "Paid",
+          "date": "Dec 06, 2026",
+          "avatar": "assets/static/images/faces/4.jpg"
+        }
+      ],
+      "activities": [
+        {
+          "actor": "Maya Lin",
+          "avatar": "assets/static/images/faces/3.jpg",
+          "action": "Upgraded Northstar Cloud to Enterprise annual tier",
+          "time": "18m ago",
+          "badge": "Upgrade",
+          "badgeClass": "bg-light-success text-success"
+        },
+        {
+          "actor": "Ops Bot",
+          "avatar": "assets/static/images/faces/1.jpg",
+          "action": "EU-Central cluster auto-scaled to 12 nodes",
+          "time": "1h ago",
+          "badge": "Infra",
+          "badgeClass": "bg-light-info text-info"
+        },
+        {
+          "actor": "Sofia Alvarez",
+          "avatar": "assets/static/images/faces/8.jpg",
+          "action": "Invoice INV-9037 flagged for payment retry",
+          "time": "4h ago",
+          "badge": "Billing",
+          "badgeClass": "bg-light-danger text-danger"
+        }
+      ]
+    },
+    "30d": {
+      "label": "30-Day View",
+      "subtitle": "Monthly recurring revenue compared against cloud infrastructure & ops spend ($k)",
+      "kpis": [
+        {
+          "id": "mrr",
+          "label": "Monthly Revenue",
+          "value": "$214,680",
+          "delta": "+14.2%",
+          "trend": "up",
+          "icon": "bi-currency-dollar",
+          "accent": "accent-indigo"
+        },
+        {
+          "id": "workspaces",
+          "label": "Active Workspaces",
+          "value": "3,842",
+          "delta": "+9.8%",
+          "trend": "up",
+          "icon": "bi-building-check",
+          "accent": "accent-sky"
+        },
+        {
+          "id": "retention",
+          "label": "Net Retention",
+          "value": "118.4%",
+          "delta": "+2.6%",
+          "trend": "up",
+          "icon": "bi-graph-up-arrow",
+          "accent": "accent-emerald"
+        },
+        {
+          "id": "tickets",
+          "label": "Open Escalations",
+          "value": "34",
+          "delta": "-8.1%",
+          "trend": "up",
+          "icon": "bi-life-preserver",
+          "accent": "accent-amber"
+        }
+      ],
+      "revenueSeries": {
+        "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        "revenue": [128, 136, 144, 151, 159, 168, 174, 183, 191, 198, 206, 215],
+        "cost": [46, 48, 49, 51, 53, 54, 56, 58, 59, 61, 63, 64]
+      },
+      "channelSplit": {
+        "labels": ["Direct Sales", "Organic Search", "Partner Cloud", "Referrals"],
+        "series": [45, 26, 18, 11]
+      },
+      "regions": [
+        {
+          "id": "na",
+          "name": "North America",
+          "users": "1,612",
+          "delta": "+11.4%",
+          "color": "#4f46e5",
+          "sparkline": [310, 340, 365, 390, 420, 415, 455, 480, 510, 525, 550, 580]
+        },
+        {
+          "id": "eu",
+          "name": "Europe",
+          "users": "1,194",
+          "delta": "+8.6%",
+          "color": "#0ea5e9",
+          "sparkline": [240, 265, 275, 290, 305, 315, 340, 355, 370, 382, 398, 412]
+        },
+        {
+          "id": "apac",
+          "name": "Asia-Pacific",
+          "users": "768",
+          "delta": "+16.3%",
+          "color": "#10b981",
+          "sparkline": [120, 140, 158, 175, 190, 210, 232, 250, 265, 280, 305, 330]
+        },
+        {
+          "id": "latam",
+          "name": "Latin America",
+          "users": "268",
+          "delta": "+4.9%",
+          "color": "#f59e0b",
+          "sparkline": [60, 65, 68, 74, 72, 80, 84, 88, 92, 95, 101, 108]
+        }
+      ],
+      "transactions": [
+        {
+          "id": "INV-9041",
+          "customer": "Maya Lin",
+          "company": "Northstar Cloud",
+          "plan": "Enterprise",
+          "amount": "$4,200",
+          "status": "Paid",
+          "date": "Dec 10, 2026",
+          "avatar": "assets/static/images/faces/3.jpg"
+        },
+        {
+          "id": "INV-9040",
+          "customer": "Lucas Meyer",
+          "company": "Kestrel Data",
+          "plan": "Growth",
+          "amount": "$1,450",
+          "status": "Paid",
+          "date": "Dec 09, 2026",
+          "avatar": "assets/static/images/faces/2.jpg"
+        },
+        {
+          "id": "INV-9039",
+          "customer": "Priya Nair",
+          "company": "FinPulse Labs",
+          "plan": "Enterprise",
+          "amount": "$5,800",
+          "status": "Pending",
+          "date": "Dec 09, 2026",
+          "avatar": "assets/static/images/faces/5.jpg"
+        },
+        {
+          "id": "INV-9038",
+          "customer": "Daniel Brooks",
+          "company": "Veridian AI",
+          "plan": "Scale",
+          "amount": "$2,600",
+          "status": "Paid",
+          "date": "Dec 08, 2026",
+          "avatar": "assets/static/images/faces/1.jpg"
+        },
+        {
+          "id": "INV-9037",
+          "customer": "Sofia Alvarez",
+          "company": "Solstice Pay",
+          "plan": "Growth",
+          "amount": "$1,200",
+          "status": "Past Due",
+          "date": "Dec 07, 2026",
+          "avatar": "assets/static/images/faces/8.jpg"
+        },
+        {
+          "id": "INV-9036",
+          "customer": "Kenji Sato",
+          "company": "Aether Robotics",
+          "plan": "Scale",
+          "amount": "$2,950",
+          "status": "Paid",
+          "date": "Dec 06, 2026",
+          "avatar": "assets/static/images/faces/4.jpg"
+        },
+        {
+          "id": "INV-9035",
+          "customer": "Hannah Okafor",
+          "company": "Meridian Health",
+          "plan": "Enterprise",
+          "amount": "$6,400",
+          "status": "Paid",
+          "date": "Dec 04, 2026",
+          "avatar": "assets/static/images/faces/6.jpg"
+        },
+        {
+          "id": "INV-9034",
+          "customer": "Marcus Vance",
+          "company": "Orbital Freight",
+          "plan": "Scale",
+          "amount": "$2,400",
+          "status": "Pending",
+          "date": "Dec 02, 2026",
+          "avatar": "assets/static/images/faces/7.jpg"
+        },
+        {
+          "id": "INV-9033",
+          "customer": "Chloe Dubois",
+          "company": "Lumiere Studio",
+          "plan": "Growth",
+          "amount": "$1,350",
+          "status": "Paid",
+          "date": "Nov 29, 2026",
+          "avatar": "assets/static/images/faces/3.jpg"
+        },
+        {
+          "id": "INV-9032",
+          "customer": "Arjun Mehta",
+          "company": "StackGrid IO",
+          "plan": "Enterprise",
+          "amount": "$5,100",
+          "status": "Paid",
+          "date": "Nov 26, 2026",
+          "avatar": "assets/static/images/faces/2.jpg"
+        },
+        {
+          "id": "INV-9031",
+          "customer": "Nadia Petrova",
+          "company": "Cinder Analytics",
+          "plan": "Growth",
+          "amount": "$1,150",
+          "status": "Past Due",
+          "date": "Nov 22, 2026",
+          "avatar": "assets/static/images/faces/5.jpg"
+        },
+        {
+          "id": "INV-9030",
+          "customer": "Owen Gallagher",
+          "company": "Harbor Logistics",
+          "plan": "Scale",
+          "amount": "$2,750",
+          "status": "Paid",
+          "date": "Nov 19, 2026",
+          "avatar": "assets/static/images/faces/4.jpg"
+        }
+      ],
+      "activities": [
+        {
+          "actor": "Maya Lin",
+          "avatar": "assets/static/images/faces/3.jpg",
+          "action": "Upgraded Northstar Cloud to Enterprise annual tier",
+          "time": "18m ago",
+          "badge": "Upgrade",
+          "badgeClass": "bg-light-success text-success"
+        },
+        {
+          "actor": "Ops Bot",
+          "avatar": "assets/static/images/faces/1.jpg",
+          "action": "EU-Central cluster auto-scaled to 12 nodes",
+          "time": "1h ago",
+          "badge": "Infra",
+          "badgeClass": "bg-light-info text-info"
+        },
+        {
+          "actor": "Hannah Okafor",
+          "avatar": "assets/static/images/faces/6.jpg",
+          "action": "Signed 24-month Enterprise renewal ($6.4k/mo)",
+          "time": "3h ago",
+          "badge": "Renewal",
+          "badgeClass": "bg-light-primary text-primary"
+        },
+        {
+          "actor": "Sofia Alvarez",
+          "avatar": "assets/static/images/faces/8.jpg",
+          "action": "Invoice INV-9037 flagged for payment retry",
+          "time": "5h ago",
+          "badge": "Billing",
+          "badgeClass": "bg-light-danger text-danger"
+        }
+      ]
+    },
+    "90d": {
+      "label": "90-Day View",
+      "subtitle": "Quarterly recurring revenue vs. cloud infrastructure & ops spend ($k)",
+      "kpis": [
+        {
+          "id": "mrr",
+          "label": "Quarterly Revenue",
+          "value": "$619,400",
+          "delta": "+22.8%",
+          "trend": "up",
+          "icon": "bi-currency-dollar",
+          "accent": "accent-indigo"
+        },
+        {
+          "id": "workspaces",
+          "label": "Active Workspaces",
+          "value": "4,210",
+          "delta": "+19.4%",
+          "trend": "up",
+          "icon": "bi-building-check",
+          "accent": "accent-sky"
+        },
+        {
+          "id": "retention",
+          "label": "Net Retention",
+          "value": "121.2%",
+          "delta": "+4.1%",
+          "trend": "up",
+          "icon": "bi-graph-up-arrow",
+          "accent": "accent-emerald"
+        },
+        {
+          "id": "tickets",
+          "label": "Open Escalations",
+          "value": "41",
+          "delta": "+3.2%",
+          "trend": "down",
+          "icon": "bi-life-preserver",
+          "accent": "accent-amber"
+        }
+      ],
+      "revenueSeries": {
+        "categories": ["Q1 '25", "Q2 '25", "Q3 '25", "Q4 '25", "Q1 '26", "Q2 '26", "Q3 '26", "Q4 '26"],
+        "revenue": [340, 385, 422, 468, 504, 548, 582, 619],
+        "cost": [132, 141, 148, 159, 165, 174, 181, 188]
+      },
+      "channelSplit": {
+        "labels": ["Direct Sales", "Organic Search", "Partner Cloud", "Referrals"],
+        "series": [48, 24, 19, 9]
+      },
+      "regions": [
+        {
+          "id": "na",
+          "name": "North America",
+          "users": "1,840",
+          "delta": "+18.5%",
+          "color": "#4f46e5",
+          "sparkline": [920, 1040, 1180, 1310, 1450, 1590, 1710, 1840]
+        },
+        {
+          "id": "eu",
+          "name": "Europe",
+          "users": "1,310",
+          "delta": "+14.2%",
+          "color": "#0ea5e9",
+          "sparkline": [720, 810, 895, 980, 1060, 1150, 1230, 1310]
+        },
+        {
+          "id": "apac",
+          "name": "Asia-Pacific",
+          "users": "812",
+          "delta": "+26.1%",
+          "color": "#10b981",
+          "sparkline": [340, 410, 480, 540, 610, 680, 745, 812]
+        },
+        {
+          "id": "latam",
+          "name": "Latin America",
+          "users": "248",
+          "delta": "+9.7%",
+          "color": "#f59e0b",
+          "sparkline": [140, 158, 172, 189, 205, 219, 234, 248]
+        }
+      ],
+      "transactions": [
+        {
+          "id": "INV-9041",
+          "customer": "Maya Lin",
+          "company": "Northstar Cloud",
+          "plan": "Enterprise",
+          "amount": "$4,200",
+          "status": "Paid",
+          "date": "Dec 10, 2026",
+          "avatar": "assets/static/images/faces/3.jpg"
+        },
+        {
+          "id": "INV-9039",
+          "customer": "Priya Nair",
+          "company": "FinPulse Labs",
+          "plan": "Enterprise",
+          "amount": "$5,800",
+          "status": "Pending",
+          "date": "Dec 09, 2026",
+          "avatar": "assets/static/images/faces/5.jpg"
+        },
+        {
+          "id": "INV-9035",
+          "customer": "Hannah Okafor",
+          "company": "Meridian Health",
+          "plan": "Enterprise",
+          "amount": "$6,400",
+          "status": "Paid",
+          "date": "Dec 04, 2026",
+          "avatar": "assets/static/images/faces/6.jpg"
+        },
+        {
+          "id": "INV-9032",
+          "customer": "Arjun Mehta",
+          "company": "StackGrid IO",
+          "plan": "Enterprise",
+          "amount": "$5,100",
+          "status": "Paid",
+          "date": "Nov 26, 2026",
+          "avatar": "assets/static/images/faces/2.jpg"
+        },
+        {
+          "id": "INV-9028",
+          "customer": "Liam O'Connor",
+          "company": "Vanguard Grid",
+          "plan": "Enterprise",
+          "amount": "$7,250",
+          "status": "Paid",
+          "date": "Oct 18, 2026",
+          "avatar": "assets/static/images/faces/1.jpg"
+        },
+        {
+          "id": "INV-9024",
+          "customer": "Mei-Ling Zhou",
+          "company": "Helios Compute",
+          "plan": "Scale",
+          "amount": "$3,100",
+          "status": "Paid",
+          "date": "Oct 04, 2026",
+          "avatar": "assets/static/images/faces/7.jpg"
+        }
+      ],
+      "activities": [
+        {
+          "actor": "Liam O'Connor",
+          "avatar": "assets/static/images/faces/1.jpg",
+          "action": "Expanded Vanguard Grid seats from 120 to 250",
+          "time": "2d ago",
+          "badge": "Expansion",
+          "badgeClass": "bg-light-success text-success"
+        },
+        {
+          "actor": "Elena Rostova",
+          "avatar": "assets/static/images/faces/5.jpg",
+          "action": "Published Q4 Board Revenue Forecast",
+          "time": "4d ago",
+          "badge": "Report",
+          "badgeClass": "bg-light-primary text-primary"
+        },
+        {
+          "actor": "Ops Bot",
+          "avatar": "assets/static/images/faces/4.jpg",
+          "action": "Completed zero-downtime PostgreSQL 17 migration",
+          "time": "1w ago",
+          "badge": "Infra",
+          "badgeClass": "bg-light-info text-info"
+        }
+      ]
+    }
+  }
+}
