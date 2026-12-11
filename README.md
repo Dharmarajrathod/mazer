@@ -1,136 +1,70 @@
-<h1 align="center">Mazer Dashboard</h1>
+# PulseOps — SaaS Analytics & Operations Dashboard (Mazer Adaptation)
 
-![Mazer Screenshot](https://user-images.githubusercontent.com/45036724/167523601-9d20fb17-1989-488f-b619-cb53c0db8898.png)
+**Task 3 — Front-End Skill Assessment**
 
-<p align="center">Mazer is an Admin Dashboard Template that can help you develop faster. Made with Bootstrap 5. No jQuery dependency.</p>
-<div align="center">
+PulseOps is a customized, data-driven SaaS Analytics & Operations admin dashboard adapted from the open-source [Mazer](https://github.com/zuramai/mazer) Bootstrap 5 + Vite + Nunjucks template. Rather than rewriting from scratch, this project preserves Mazer's build pipeline, SCSS variable architecture, dark/light theme system, and component ecosystem while tailoring the UI/UX and binding all dashboard widgets dynamically via modular ES6+ JavaScript.
 
-[![All Contributors](https://img.shields.io/github/contributors/zuramai/mazer)](https://github.com/zuramai/mazer/graphs/contributors)
-![GitHub last commit](https://img.shields.io/github/last-commit/zuramai/mazer.svg)
-![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/zuramai/mazer)
-[![License](https://img.shields.io/github/license/zuramai/mazer.svg)](LICENSE)
+---
 
-</div>
+## Key Visual & UI/UX Customizations
 
-<p align="center">
-	<a href="http://zuramai.github.io/mazer/demo">Demo Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="http://zuramai.github.io/mazer/docs">Documentation Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="https://github.com/zuramai/mazer/blob/main/README_INDONESIAN.md">Indonesian README</a>&nbsp;&nbsp;&nbsp;
-</p>
+- **Custom Brand & Color System (`src/assets/scss/_variables.scss`)**:
+  - Updated Mazer's default blue (`#435ebe`) to a modern SaaS Indigo/Sky/Emerald palette (`$blue: #4f46e5`, `$cyan: #0ea5e9`, `$green: #10b981`, `$yellow: #f59e0b`, `$red: #ef4444`, `$body-bg: #f4f6fb`).
+  - Added an inline, theme-aware **PulseOps** SVG brand mark in the sidebar header (`src/layouts/sidebar.html` & `src/assets/static/images/logo/pulseops-logo.svg`).
+- **Streamlined Sidebar Navigation (`src/sidebar-items.json`)**:
+  - Replaced the 475-line demo showcase menu with a focused SaaS Operations navigation (`Executive Dashboard`, `Revenue & Orders`, `Regional Insights`, `Data Tables`, `Account`, and `Mazer Docs`).
+- **Refined Top Utility Bar & Footer (`src/layouts/master.html`, `src/partials/footer.html`)**:
+  - Added a responsive `.ops-topbar` header bar with mobile drawer toggle, active workspace indicator, and real-time data sync badge.
+- **Scoped Dashboard Styling (`src/assets/scss/pages/ops-dashboard.scss`)**:
+  - Hover-elevated KPI cards with trend pills (`+14.2%`, `-8.1%`).
+  - Animated shimmer skeleton loaders during fetch/refresh states.
+  - Full Light & Dark mode compatibility (`html[data-bs-theme="dark"]`), including live ApexCharts theme synchronization via `MutationObserver`.
+  - Responsive Bootstrap 5 grid verified across desktop (`1440×900`) and mobile (`390×844`) viewports with zero horizontal overflow.
 
+---
 
-## Installation
+## Data-Driven Architecture (ES6+ Modules)
 
-### Using a ready-made built (recommended)
+All dashboard metrics, charts, regional sparklines, subscription ledger rows, team lead info, and operational activity events are dynamically fetched from **`src/assets/static/data/dashboard-data.json`** (copied to `assets/static/data/dashboard-data.json` by Vite in both dev and production builds).
 
-Download the latest release from the [releases page](https://github.com/zuramai/mazer/releases "releases page").
-Open the index HTML file and explore the source code.
+### Module Breakdown (`src/assets/js/dashboard/`)
 
-### Building yourself
+| Module | Responsibility |
+| :--- | :--- |
+| `dataService.js` | Asynchronous `fetch()` + `async/await` + `try/catch` loader with HTTP status checks, schema validation, and a `simulateError` mode for testing error recovery. |
+| `charts.js` | Manages **ApexCharts** instances (Revenue & Operating Margin bar chart, Acquisition Channels donut chart, and 4 Regional sparklines) inside a scoped `Map` (no global pollution), handling safe teardown/re-render and Light/Dark theme syncing. |
+| `renderers.js` | Pure DOM renderers with XSS-safe `escapeHtml()` escaping for KPI cards, regional rows, **Simple-DataTables** (with Mazer's Bootstrap 5 pagination & search styling adapter), team lead card, operations activity feed, loading skeletons, empty states, and retryable error banner. |
+| `main.js` | Entry-point `<script type="module">` orchestrating initial load, timeframe switching (`7d`, `30d`, `90d`), invoice status filtering (`All`, `Paid`, `Pending`, `Past Due`), manual refresh, error fallback testing, and dark-mode chart updates. |
 
-1. Clone the repository 
-```sh
-git clone https://github.com/zuramai/mazer
+### Interactive Capabilities
+
+- **Timeframe Switcher (`7d` / `30d` / `90d`)**: Dynamically updates KPIs, Revenue chart, Acquisition Channels donut, Regional sparklines, Customer Subscriptions table, and Operations Feed.
+- **Searchable & Filterable Ledger**: Powered by Simple-DataTables with live search, sorting, pagination, and status filter pills (including empty-state handling when a filter yields zero rows).
+- **Resilient Error Handling**: Click **Test Fallback** in the header to trigger a simulated HTTP 503 outage, inspect the error alert banner and empty-state fallbacks, and click **Retry Sync** to recover cleanly.
+
+---
+
+## Local Setup & Run Instructions
+
+### Prerequisites
+- Node.js 18+ (verified on Node.js v24.7.0 / npm 11.5.1)
+
+### 1. Install Dependencies
+> **Note:** Mazer v2.3.1 includes `vite-plugin-static-copy@0.13.1` (peer dependency on Vite 3/4) and `summernote` (which invokes `husky install` in its lifecycle script). Install with:
+
+```bash
+npm install --legacy-peer-deps --ignore-scripts
 ```
 
-2. Install dependencies
-```sh
-yarn install
-# OR
-npm install
-```
-
-3. Run it locally
-```sh
+### 2. Start the Development Server
+```bash
 npm run dev
 ```
+Open the local URL printed by Vite (default `http://localhost:5173/`).
 
-4. Open `http://localhost:5173` in your browser
-
-### Building with Docker
-
-- Clone the repository `git clone https://github.com/zuramai/mazer`
-- Make sure you have Docker installed and run:
-    - `docker build -t mazer-frontend .`
-    - `docker run -it -d -p 5173:80 --name mazer mazer-frontend`
-    - Open `http://localhost:5173`
-### Using CDN 
-Simple example using CDN from [jsdelivr.net](https://www.jsdelivr.com/).
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Mazer Admin Dashboard</title>
-
-    <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/svg/favicon.svg" type="image/x-icon">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app-dark.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/iconly.css">
-</head>
-
-<body>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/initTheme.js"></script>
-    <!-- Start content here -->
-
-    <!-- End content -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/components/dark.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/js/app.js"></script>
-
-    <!-- Need: Apexcharts -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/apexcharts/apexcharts.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/pages/dashboard.js"></script>
-</body>
-
-</html>
+### 3. Production Build & Preview
+```bash
+npx vite build
+npm run preview
 ```
 
-#### CDN Prefix
-
-You can use the url with a prefix like this:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo
-```
-
-A simple example:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css
-```
-
-## Community Mazer-based open sources
-
-- [CodeIgniter 4](https://github.com/irsyadulibad/mazer-codeigniter) by [@irsyadulibad](https://github.com/irsyadulibad)
-- [Laravel Mazer Starter](https://github.com/billalxcode/laravel-mazer-starter) by [@billalxcode](https://github.com/billalxcode)
-- [Nuxt](https://github.com/fzn0x/mazer-nuxt) by [@fzn0x](https://github.com/fzn0x)
-- [React JS Component Library](https://github.com/fachryansyah/react-mazer-ui) by [@fachryansyah](https://github.com/fachryansyah/)
-- [Adonisjs 5](https://github.com/afman42/mazer-adonisjs) by [@afman42](https://github.com/afman42/)
-- [Django](https://github.com/bimbims125/mazer-django) by [@bimbims125](https://github.com/bimbims125/)
-- [Flask](https://github.com/antheiz/mazer-flask) by [@antheiz](https://github.com/antheiz/)
-- [Symfony 6.3 (Mazer 2.1.0)](https://github.com/TheoD02/mazer-symfony-6.3/tree/mazer-2.1.0) by [@theod02](ttps://github.com/TheoD02)
-- [Spring-Thymeleaf](https://github.com/deyhay-enterprise/spring-project-mazer-template) by [@hi-rullah](https://github.com/hi-rullah)
-- [Ruby on Rails](https://github.com/noesya/mazer-rails) by [@noesya](https://github.com/noesya)
-- [Yii2](https://github.com/anovsiradj/yii2-theme-mazer) by [@anovsiradj](https://github.com/anovsiradj)
-- [Next JS](https://github.com/dipras/next-mazer) by [@dipras](https://github.com/dipras)
-- Did you make in another framework or tools? Open up Pull Requests and put yours here! 😃
-
-## Contributing
-
-Please follow [Contributing Guide](./CONTRIBUTING.md) before contributing.
-
-## License
-
-Mazer is under [MIT License](./LICENSE).
-
-## Author
-
-Mazer is created by <a href="https://saugi.me">Saugi</a>.
-
-## Sponsors
-
-![zuramai's sponsors](https://raw.githubusercontent.com/zuramai/static/main/sponsors.svg)
