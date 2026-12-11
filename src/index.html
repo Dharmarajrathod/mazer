@@ -1,324 +1,206 @@
-{% set title = 'Dashboard' %}
+{% set title = 'Executive Dashboard' %}
 {% set filename = 'index.html' %}
 
 {% extends 'src/layouts/master.html' %}
 
 {% block styles %}
-<link rel="stylesheet" href="/assets/scss/iconly.scss">
+<link rel="stylesheet" href="assets/extensions/simple-datatables/style.css">
+<link rel="stylesheet" href="assets/scss/pages/simple-datatables.scss">
+<link rel="stylesheet" href="assets/scss/pages/ops-dashboard.scss">
 {% endblock %}
 
 {% block content %}
-<div class="page-heading">
-    <h3>Profile Statistics</h3>
-</div> 
-<div class="page-content"> 
+<div class="page-heading mb-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <h3 class="mb-1 fw-bold">Executive Analytics</h3>
+            <p class="text-subtitle text-muted mb-0">Live SaaS revenue, workspace adoption, and subscription operations.</p>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <select id="timeframe-select" class="form-select form-select-sm w-auto" aria-label="Select reporting timeframe">
+                <option value="7d">Last 7 Days</option>
+                <option value="30d" selected>Last 30 Days</option>
+                <option value="90d">Last 90 Days</option>
+            </select>
+            <button id="refresh-data-btn" type="button" class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1">
+                <i class="bi bi-arrow-clockwise"></i>
+                <span>Refresh</span>
+            </button>
+            <button id="simulate-error-btn" type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" title="Test graceful error fallback">
+                <i class="bi bi-shield-exclamation"></i>
+                <span class="d-none d-sm-inline">Test Fallback</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Error Fallback Banner -->
+<div id="dashboard-error-banner" class="alert alert-danger d-none align-items-center justify-content-between flex-wrap gap-2 mb-4" role="alert">
+    <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+        <div>
+            <strong class="d-block">Unable to load dashboard metrics</strong>
+            <span id="dashboard-error-message" class="small">A network or data parsing error occurred.</span>
+        </div>
+    </div>
+    <button id="retry-fetch-btn" type="button" class="btn btn-sm btn-light text-danger fw-semibold">
+        <i class="bi bi-arrow-repeat me-1"></i>Retry Sync
+    </button>
+</div>
+
+<div class="page-content">
     <section class="row">
-        <div class="col-12 col-lg-9">
-            <div class="row">
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon purple mb-2">
-                                        <i class="iconly-boldShow"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Profile Views</h6>
-                                    <h6 class="font-extrabold mb-0">112.000</h6>
-                                </div>
-                            </div> 
+        <!-- Main 9-column analytics area -->
+        <div class="col-12 col-xl-9">
+            <!-- KPI Metric Cards -->
+            <div class="row" id="kpi-cards-container" aria-live="polite">
+                <!-- Populated dynamically by ES6 renderer; skeleton shown during initial fetch -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card ops-kpi-card">
+                        <div class="card-body p-4">
+                            <div class="ops-skeleton mb-3" style="height: 18px; width: 60%;"></div>
+                            <div class="ops-skeleton mb-2" style="height: 28px; width: 80%;"></div>
+                            <div class="ops-skeleton" style="height: 14px; width: 45%;"></div>
                         </div>
                     </div>
                 </div>
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card"> 
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon blue mb-2">
-                                        <i class="iconly-boldProfile"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Followers</h6>
-                                    <h6 class="font-extrabold mb-0">183.000</h6>
-                                </div>
-                            </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card ops-kpi-card">
+                        <div class="card-body p-4">
+                            <div class="ops-skeleton mb-3" style="height: 18px; width: 60%;"></div>
+                            <div class="ops-skeleton mb-2" style="height: 28px; width: 80%;"></div>
+                            <div class="ops-skeleton" style="height: 14px; width: 45%;"></div>
                         </div>
                     </div>
                 </div>
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon green mb-2">
-                                        <i class="iconly-boldAdd-User"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Following</h6>
-                                    <h6 class="font-extrabold mb-0">80.000</h6>
-                                </div>
-                            </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card ops-kpi-card">
+                        <div class="card-body p-4">
+                            <div class="ops-skeleton mb-3" style="height: 18px; width: 60%;"></div>
+                            <div class="ops-skeleton mb-2" style="height: 28px; width: 80%;"></div>
+                            <div class="ops-skeleton" style="height: 14px; width: 45%;"></div>
                         </div>
                     </div>
                 </div>
-                <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
-                        <div class="card-body px-4 py-4-5">
-                            <div class="row">
-                                <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start ">
-                                    <div class="stats-icon red mb-2">
-                                        <i class="iconly-boldBookmark"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                    <h6 class="text-muted font-semibold">Saved Post</h6>
-                                    <h6 class="font-extrabold mb-0">112</h6>
-                                </div>
-                            </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card ops-kpi-card">
+                        <div class="card-body p-4">
+                            <div class="ops-skeleton mb-3" style="height: 18px; width: 60%;"></div>
+                            <div class="ops-skeleton mb-2" style="height: 28px; width: 80%;"></div>
+                            <div class="ops-skeleton" style="height: 14px; width: 45%;"></div>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Revenue vs Operating Cost Chart -->
             <div class="row">
                 <div class="col-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4>Profile Visit</h4>
+                    <div class="card ops-card">
+                        <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2 pb-2">
+                            <div>
+                                <h4 class="card-title mb-0">Revenue &amp; Operating Margin</h4>
+                                <p class="text-muted small mb-0" id="revenue-chart-subtitle">Recurring revenue compared against cloud infrastructure &amp; ops spend</p>
+                            </div>
+                            <span class="badge bg-light-success text-success" id="revenue-period-badge">30-Day View</span>
                         </div>
                         <div class="card-body">
-                            <div id="chart-profile-visit"></div>
+                            <div id="chart-revenue-overview" style="min-height: 310px;"></div>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Regional Breakdown + Customer Subscriptions Table -->
             <div class="row">
-                <div class="col-12 col-xl-4">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4>Profile Visit</h4>
+                <div class="col-12 col-lg-4" id="regions-section">
+                    <div class="card ops-card">
+                        <div class="card-header pb-2">
+                            <h4 class="card-title mb-0">Regional Active Users</h4>
+                            <p class="text-muted small mb-0">Traffic distribution &amp; sparkline trend</p>
                         </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-primary" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">Europe</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">862</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-europe"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-success" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">America</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">375</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-america"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-success" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">India</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">625</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-india"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <svg class="bi text-danger" width="32" height="32" fill="blue"
-                                            style="width:10px">
-                                            <use
-                                                xlink:href="assets/static/images/bootstrap-icons.svg#circle-fill" />
-                                        </svg>
-                                        <h5 class="mb-0 ms-3">Indonesia</h5>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <h5 class="mb-0 text-end">1025</h5>
-                                </div>
-                                <div class="col-12">
-                                    <div id="chart-indonesia"></div>
-                                </div>
-                            </div>
+                        <div class="card-body" id="regional-metrics-container">
+                            <div class="ops-skeleton mb-3" style="height: 76px;"></div>
+                            <div class="ops-skeleton mb-3" style="height: 76px;"></div>
+                            <div class="ops-skeleton" style="height: 76px;"></div>
                         </div>
                     </div>
                 </div>
-                <div class="col-12 col-xl-8">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4>Latest Comments</h4>
+
+                <div class="col-12 col-lg-8" id="orders-section">
+                    <div class="card ops-card">
+                        <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2 pb-2">
+                            <div>
+                                <h4 class="card-title mb-0">Customer Subscriptions</h4>
+                                <p class="text-muted small mb-0">Searchable, sortable ledger powered by Simple-DataTables</p>
+                            </div>
+                            <div class="ops-table-controls" role="group" aria-label="Filter subscriptions by status">
+                                <button type="button" class="btn btn-sm btn-primary status-filter-btn active" data-status="all">All</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary status-filter-btn" data-status="Paid">Paid</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary status-filter-btn" data-status="Pending">Pending</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary status-filter-btn" data-status="Past Due">Past Due</button>
+                            </div>
                         </div>
                         <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-hover table-lg">
-                                    <thead>
-                                        <tr>
-                                            <th>Name</th>
-                                            <th>Comment</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/5.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Si Cantik</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">Congratulations on your graduation!</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/2.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Si Ganteng</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">Wow amazing design! Can you make another tutorial for
-                                                    this design?</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/8.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Singh Eknoor</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">What a stunning design! You are so talented and creative!</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/3.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Rani Jhadav</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">I love your design! It’s so beautiful and unique! How did you learn to do this?</p>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                            <div id="subscriptions-table-wrapper">
+                                <div class="ops-skeleton mb-2" style="height: 38px;"></div>
+                                <div class="ops-skeleton mb-2" style="height: 38px;"></div>
+                                <div class="ops-skeleton mb-2" style="height: 38px;"></div>
+                                <div class="ops-skeleton" style="height: 38px;"></div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-12 col-lg-3">
-            <div class="card">
-                <div class="card-body py-4 px-4">
+
+        <!-- Right 3-column summary rail -->
+        <div class="col-12 col-xl-3">
+            <!-- Operations Lead Profile Card -->
+            <div class="card ops-card">
+                <div class="card-body py-4 px-4" id="team-lead-card">
                     <div class="d-flex align-items-center">
-                        <div class="avatar avatar-xl">
-                            <img src="assets/static/images/faces/1.jpg" alt="Face 1">
-                        </div>
-                        <div class="ms-3 name">
-                            <h5 class="font-bold">John Duck</h5>
-                            <h6 class="text-muted mb-0">@johnducky</h6>
+                        <div class="ops-skeleton rounded-circle" style="width: 56px; height: 56px;"></div>
+                        <div class="ms-3 flex-grow-1">
+                            <div class="ops-skeleton mb-2" style="height: 16px; width: 75%;"></div>
+                            <div class="ops-skeleton" style="height: 12px; width: 55%;"></div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="card">
-                <div class="card-header">
-                    <h4>Recent Messages</h4>
-                </div>
-                <div class="card-content pb-4">
-                    <div class="recent-message d-flex px-4 py-3">
-                        <div class="avatar avatar-lg">
-                            <img src="assets/static/images/faces/4.jpg">
-                        </div>
-                        <div class="name ms-4">
-                            <h5 class="mb-1">Hank Schrader</h5>
-                            <h6 class="text-muted mb-0">@johnducky</h6>
-                        </div>
-                    </div>
-                    <div class="recent-message d-flex px-4 py-3">
-                        <div class="avatar avatar-lg">
-                            <img src="assets/static/images/faces/5.jpg">
-                        </div>
-                        <div class="name ms-4">
-                            <h5 class="mb-1">Dean Winchester</h5>
-                            <h6 class="text-muted mb-0">@imdean</h6>
-                        </div>
-                    </div>
-                    <div class="recent-message d-flex px-4 py-3">
-                        <div class="avatar avatar-lg">
-                            <img src="assets/static/images/faces/1.jpg">
-                        </div>
-                        <div class="name ms-4">
-                            <h5 class="mb-1">John Dodol</h5>
-                            <h6 class="text-muted mb-0">@dodoljohn</h6>
-                        </div>
-                    </div>
-                    <div class="px-4">
-                        <button class='btn btn-block btn-xl btn-outline-primary font-bold mt-3'>Start Conversation</button>
-                    </div>
-                </div>
-            </div> 
-            <div class="card">
-                <div class="card-header">
-                    <h4>Visitors Profile</h4>
+
+            <!-- Acquisition Channels Donut -->
+            <div class="card ops-card">
+                <div class="card-header pb-2">
+                    <h4 class="card-title mb-0">Acquisition Channels</h4>
+                    <p class="text-muted small mb-0">New workspace signups by source</p>
                 </div>
                 <div class="card-body">
-                    <div id="chart-visitors-profile"></div>
+                    <div id="chart-channel-split" style="min-height: 280px;"></div>
+                </div>
+            </div>
+
+            <!-- Recent Operations Activity -->
+            <div class="card ops-card">
+                <div class="card-header d-flex align-items-center justify-content-between pb-2">
+                    <h4 class="card-title mb-0">Operations Feed</h4>
+                    <span class="badge bg-light-primary text-primary" id="activity-count-badge">0</span>
+                </div>
+                <div class="card-content pb-2" id="activity-feed-container">
+                    <div class="p-4">
+                        <div class="ops-skeleton mb-3" style="height: 44px;"></div>
+                        <div class="ops-skeleton mb-3" style="height: 44px;"></div>
+                        <div class="ops-skeleton" style="height: 44px;"></div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 </div>
 {% endblock %}
+
 {% block js %}
-<!-- Need: Apexcharts -->
 <script src="assets/extensions/apexcharts/apexcharts.min.js"></script>
-<script src="assets/static/js/pages/dashboard.js"></script>
+<script src="assets/extensions/simple-datatables/umd/simple-datatables.js"></script>
+<script type="module" src="assets/js/dashboard/main.js"></script>
 {% endblock %}

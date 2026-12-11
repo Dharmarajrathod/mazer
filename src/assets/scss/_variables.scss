@@ -28,7 +28,7 @@ $theme-colors-light: (
 $alert-colors: (
     primary: (
         text-color: #fff,
-        background-color: #435ebe
+        background-color: #4f46e5
     ),
     secondary: (
         text-color: #383d41,
@@ -95,8 +95,8 @@ $btn-colors: (
 //
 // Settings for the `<body>` element.
 
-$body-bg: #f2f7ff !default;
-$body-color: #607080 !default;
+$body-bg: #f4f6fb !default;
+$body-color: #4b5563 !default;
 $body-text-align: null !default;
 
 // Bootstrap Variables
@@ -128,16 +128,16 @@ $grays: (
 ) !default;
 // fusv-enable
 
-$blue:    #435ebe !default;
-$indigo:  #6610f2 !default;
-$purple:  #6f42c1 !default;
-$pink:    #d63384 !default;
-$red:     #dc3545 !default;
-$orange:  #fd7e14 !default;
-$yellow:  #ffc107 !default;
-$green:   #198754 !default;
-$teal:    #20c997 !default;
-$cyan:    #0dcaf0 !default;
+$blue:    #4f46e5 !default;
+$indigo:  #6366f1 !default;
+$purple:  #7c3aed !default;
+$pink:    #ec4899 !default;
+$red:     #ef4444 !default;
+$orange:  #f97316 !default;
+$yellow:  #f59e0b !default;
+$green:   #10b981 !default;
+$teal:    #14b8a6 !default;
+$cyan:    #0ea5e9 !default;
 
 // scss-docs-start colors-map
 $colors: (
@@ -170,9 +170,9 @@ $dark:          $body-bg;
 // Mazer Variables
 
 $sidebar-bg: #fff !default;
-$sidebar-link-color: #25396f !default;
-$sidebar-link-hover-bg:         rgb(240, 241, 245) !default;
-$sidebar-link-hover-color:      #25396f !default;
+$sidebar-link-color: #1e293b !default;
+$sidebar-link-hover-bg:         #f1f5f9 !default;
+$sidebar-link-hover-color:      #4f46e5 !default;
 $sidebar-submenu-color:         $sidebar-link-color !default;
 $sidebar-submenu-hover-color:   $primary !default;
 

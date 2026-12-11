@@ -1,0 +1,264 @@
+// PulseOps Custom Dashboard Styles (layered cleanly over Mazer Bootstrap 5)
+
+.ops-topbar {
+  background: var(--bs-card-bg, #ffffff);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 0.85rem;
+  padding: 0.75rem 1.25rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.ops-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  color: #0f172a;
+  text-decoration: none;
+
+  svg,
+  img {
+    height: 32px;
+    width: auto;
+  }
+}
+
+.ops-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  background-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.ops-kpi-card {
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 0.85rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  height: calc(100% - 1.5rem);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+  }
+}
+
+.ops-kpi-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+
+  &.accent-indigo {
+    background: rgba(79, 70, 229, 0.12);
+    color: #4f46e5;
+  }
+
+  &.accent-sky {
+    background: rgba(14, 165, 233, 0.12);
+    color: #0ea5e9;
+  }
+
+  &.accent-emerald {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+  }
+
+  &.accent-amber {
+    background: rgba(245, 158, 11, 0.14);
+    color: #d97706;
+  }
+}
+
+.ops-trend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+
+  &.is-up {
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+  }
+
+  &.is-down {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+  }
+}
+
+.ops-card {
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 0.85rem;
+}
+
+.ops-region-row {
+  padding: 0.65rem 0;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+
+  &:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+.ops-activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  transition: background-color 0.15s ease;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &:hover {
+    background-color: rgba(79, 70, 229, 0.03);
+  }
+}
+
+.ops-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 0.5rem;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.45),
+      transparent
+    );
+    animation: ops-shimmer 1.35s infinite;
+  }
+}
+
+@keyframes ops-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.ops-empty-state {
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+  color: #64748b;
+
+  i {
+    font-size: 2rem;
+    color: #94a3b8;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.ops-table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+#timeframe-select,
+#subscriptions-table-wrapper .dataTable-selector {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.25rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+#timeframe-select {
+  min-width: 145px;
+}
+
+#subscriptions-table-wrapper .dataTable-selector {
+  min-width: 74px;
+}
+
+#subscriptions-table-wrapper {
+  .dataTable-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .dataTable-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dataTable-table {
+    font-size: 0.875rem;
+
+    th,
+    td {
+      padding: 0.6rem 0.65rem;
+      vertical-align: middle;
+    }
+  }
+
+  .dataTable-search .dataTable-input {
+    min-width: 210px;
+  }
+}
+
+// Dark mode refinements
+html[data-bs-theme="dark"] {
+  .ops-topbar {
+    background: #1e1e2d;
+  }
+
+  .ops-topbar,
+  .ops-kpi-card,
+  .ops-card {
+    border-color: rgba(148, 163, 184, 0.14);
+  }
+
+  .ops-brand-logo {
+    color: #f8fafc;
+  }
+
+  .ops-trend-pill.is-up {
+    background: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+  }
+
+  .ops-trend-pill.is-down {
+    background: rgba(239, 68, 68, 0.18);
+    color: #f87171;
+  }
+
+  .ops-activity-item:hover {
+    background-color: rgba(99, 102, 241, 0.08);
+  }
+
+  .ops-skeleton {
+    background: rgba(148, 163, 184, 0.14);
+
+    &::after {
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.08),
+        transparent
+      );
+    }
+  }
+}
